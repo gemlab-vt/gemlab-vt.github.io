@@ -14,7 +14,6 @@
 <style>
   .lab-logo { grid-row: 1; }
   .eyebrow { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 18px; }
-  .notice { margin-top: 22px; font-size: 14.5px; color: var(--ink-2); border-left: 2px solid var(--accent); padding-left: 14px; }
   .grid .k { font-size: 12.5px; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
   .sched { list-style: none; margin: 0; padding: 0; max-width: 760px; border-top: 1px solid var(--rule); }
   .sched li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
@@ -26,6 +25,8 @@
   .team .r a:hover { color: var(--accent); border-color: var(--accent); }
   .team-note { margin-top: 28px; color: var(--muted); font-size: 14px; }
   .team-note a { color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+  .panel .when { font-size: 14px; color: var(--ink); font-weight: 500; margin-bottom: 10px; }
+  .panel .when span { color: var(--muted); font-weight: 400; margin-left: 10px; }
   @media (max-width: 720px) { .sched li { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
@@ -34,7 +35,7 @@
 
   <nav>
     <a class="brand" href="/">GEM Lab<small>NeurIPS 2026</small></a>
-    <ul><li><a href="/">Home</a></li><li><a href="#papers">Papers</a></li><li><a href="#past">Past</a></li><li><a href="#team">Team</a></li><li><a href="#collab">Collaborate</a></li></ul>
+    <ul><li><a href="/">Home</a></li><li><a href="#papers">Papers</a></li><li><a href="#wip">New work</a></li><li><a href="#past">Past</a></li><li><a href="#team">Team</a></li><li><a href="#collab">Collaborate</a></li></ul>
   </nav>
 
   <header class="hero">
@@ -43,7 +44,6 @@
       <p class="eyebrow">GEM Lab at NeurIPS 2026 · Atlanta</p>
       <h1>Meet GEM Lab <span class="ul">at NeurIPS.</span></h1>
       <p class="lede">A compact guide to our papers at NeurIPS 2026: streaming and long-form video generation, physically plausible video, world models, and rare concept generation.</p>
-      <p class="notice">NeurIPS 2026 runs across three locations. GEM Lab will be at the Atlanta site. Session dates and poster numbers will be added once they are announced.</p>
       <div class="cta"><a href="#papers">View papers</a><a href="#team">Meet the team</a></div>
     </div>
     <div class="stats"><div><b>5</b><span>NeurIPS 2026 papers</span></div><div><b>ATL</b><span>Our NeurIPS location</span></div><div><b>7</b><span>Members attending</span></div><div><b>∞</b><span>Generative ideas</span></div></div>
@@ -51,34 +51,65 @@
 
   <section id="papers">
     <h2>Papers at NeurIPS 2026.</h2>
-    <p class="sub">Five GEM Lab papers at the main conference, all presented in Atlanta.</p>
-    <ul class="grid">
-      <li><p class="k">Paper 01</p>
-        <p class="t"><a href="https://arxiv.org/abs/2606.02575">From Zero to Hero: Training-Free Custom Concept Spawning in World Models</a></p>
+    <p class="sub">Five GEM Lab papers at the main conference, all presented in Atlanta. Come find us at the posters.</p>
+    <div class="featured">
+      <article class="panel">
+        <a href="https://spawn-world.github.io/"><img src="/images/strip-spawn.jpg" alt="A person shows the world model a photo of her dog, and the model projects a world with that dog in it, ready to explore with arrow keys."></a>
+        <h3><a href="https://spawn-world.github.io/">SPAWN</a> <span class="hook">Your concepts, inside interactive worlds.</span></h3>
+        <p class="full"><a href="https://spawn-world.github.io/">From Zero to Hero: Training-Free Custom Concept Spawning in World Models</a></p>
         <p class="who">Kiymet Akdemir, Pinar Yanardag</p>
-        <div class="meta"><span class="venue">Date TBA · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2606.02575">Paper</a><a href="https://spawn-world.github.io/">Project</a></span></div>
-      </li>
-      <li><p class="k">Paper 02</p>
-        <p class="t"><a href="https://arxiv.org/abs/2605.30351">VideoMLA: Low-Rank Latent KV Cache for Minute-Scale Autoregressive Video Diffusion</a></p>
+        <p class="when">Thu, Dec 10 · 4:30 PM<span>Poster C1 #A818</span></p>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2606.02575">Paper</a><a href="https://spawn-world.github.io/">Project</a></span></div>
+      </article>
+      <article class="panel">
+        <a href="https://videomla.github.io/"><img src="/images/strip-videomla.jpg" alt="A tired model slumps under a stack of memory boxes while a researcher with a budget clipboard points to a happy model holding one small memory block."></a>
+        <h3><a href="https://videomla.github.io/">VideoMLA</a> <span class="hook">Compact memory for minute-scale video generation.</span></h3>
+        <p class="full"><a href="https://videomla.github.io/">VideoMLA: Low-Rank Latent KV Cache for Minute-Scale Autoregressive Video Diffusion</a></p>
         <p class="who">Hidir Yesiltepe, Jiazhen Hu, Tuna Han Salih Meral, Adil Kaan Akan, Kaan Oktay, Hoda Eldardiry, Pinar Yanardag</p>
-        <div class="meta"><span class="venue">Date TBA · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30351">Paper</a><a href="https://videomla.github.io/">Project</a></span></div>
-      </li>
-      <li><p class="k">Paper 03</p>
-        <p class="t"><a href="https://arxiv.org/abs/2605.30349">AdaState: Self-Evolving Anchors for Streaming Video Generation</a></p>
+        <p class="when">Fri, Dec 11 · 10:00 AM<span>Poster C1 #A719</span></p>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30351">Paper</a><a href="https://videomla.github.io/">Project</a></span></div>
+      </article>
+      <article class="panel">
+        <a href="https://adastate.github.io/"><img src="/images/strip-adastate.jpg" alt="A determined model strains forward against a chain fixed to an anchor in the ground."></a>
+        <h3><a href="https://adastate.github.io/">AdaState</a> <span class="hook">Evolving anchors for streaming video.</span></h3>
+        <p class="full"><a href="https://adastate.github.io/">AdaState: Self-Evolving Anchors for Streaming Video Generation</a></p>
         <p class="who">Yusuf Dalva, Pinar Yanardag</p>
-        <div class="meta"><span class="venue">Date TBA · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30349">Paper</a><a href="https://adastate.github.io/">Project</a></span></div>
-      </li>
-      <li><p class="k">Paper 04</p>
-        <p class="t"><a href="https://arxiv.org/abs/2610.02197">HiPhy: Hierarchical Alignment for Physically-Plausible Multi-Principle Video Generation</a></p>
+        <p class="when">Thu, Dec 10 · 10:00 AM<span>Poster C1 #A822</span></p>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30349">Paper</a><a href="https://adastate.github.io/">Project</a></span></div>
+      </article>
+      <article class="panel">
+        <a href="https://hiphy-video.github.io/"><img src="/images/strip-hiphy.jpg" alt="A cheerful model gets a bouncing ball right but fails at a cube floating in water and a sponge dripping water."></a>
+        <h3><a href="https://hiphy-video.github.io/">HiPhy</a> <span class="hook">Getting multiple physics principles right at once.</span></h3>
+        <p class="full"><a href="https://hiphy-video.github.io/">HiPhy: Hierarchical Alignment for Physically-Plausible Multi-Principle Video Generation</a></p>
         <p class="who">Tahira Kazimi, Shubhankar Borse, Munawar Hayat, Fatih Porikli, Pinar Yanardag</p>
-        <div class="meta"><span class="venue">Date TBA · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2610.02197">Paper</a><a href="https://hiphy-video.github.io/">Project</a></span></div>
-      </li>
-      <li><p class="k">Paper 05</p>
-        <p class="t"><a href="https://arxiv.org/abs/2412.09614">RAVEL: Rare Concept Generation and Editing via Graph-driven Relational Guidance</a></p>
+        <p class="when">Fri, Dec 11 · 10:00 AM – 1:00 PM EST<span>Poster C1 #A724</span></p>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2610.02197">Paper</a><a href="https://hiphy-video.github.io/">Project</a></span></div>
+      </article>
+      <article class="panel">
+        <a href="https://ravel-diffusion.github.io/"><img src="/images/strip-ravel.jpg" alt="An image model is stumped by a painting of a two-headed eagle, while a researcher holds up an open knowledge graph book and says they brought context."></a>
+        <h3><a href="https://ravel-diffusion.github.io/">RAVEL</a> <span class="hook">Rare concepts, guided by relations.</span></h3>
+        <p class="full"><a href="https://ravel-diffusion.github.io/">RAVEL: Rare Concept Generation and Editing via Graph-driven Relational Guidance</a></p>
         <p class="who">Kavana Venkatesh, Yusuf Dalva, Ismini Lourentzou, Pinar Yanardag</p>
-        <div class="meta"><span class="venue">Date TBA · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2412.09614">Paper</a><a href="https://ravel-diffusion.github.io/">Project</a></span></div>
+        <p class="when">Thu, Dec 10 · 10:00 AM<span>Poster C1 #A819</span></p>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2412.09614">Paper</a><a href="https://ravel-diffusion.github.io/">Project</a></span></div>
+      </article>
+    </div>
+  </section>
+  <section id="wip">
+    <h2>What we’re working on.</h2>
+    <p class="sub">Fresh work from the lab.</p>
+    <ul class="grid">
+      <li>
+        <p class="t"><a href="https://pmd-distillation.github.io">PMD: Posterior Matching Distillation</a></p>
+        <p class="who">Learning conditional posteriors for few-step diffusion generation.</p>
+        <div class="meta"><span class="venue">Preprint</span><span class="links"><a href="https://pmd-distillation.github.io">Project</a></span></div>
       </li>
-      </ul>
+      <li>
+        <p class="t"><a href="https://rl-is-steering.github.io/">RL Post-Training in Diffusion Transformers Is Activation Steering</a></p>
+        <p class="who">Tuna Han Salih Meral, Kaan Oktay, Alec Helbling, Atakan Kara, Duen Horng Chau, Pinar Yanardag</p>
+        <div class="meta"><span class="venue">Preprint</span><span class="links"><a href="https://arxiv.org/abs/2611.26627">Paper</a><a href="https://rl-is-steering.github.io/">Project</a></span></div>
+      </li>
+    </ul>
   </section>
   <section id="past">
     <h2>GEM Lab at previous NeurIPS conferences.</h2>
