@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrepreneurship with Generative AI Capstone &mdash; Fall 2026 | Virginia Tech</title>
+<meta name="description" content="Poster session and demo showcase for Entrepreneurship with Generative AI Capstone, Fall 2026. Tuesday, December 8, 2026, 1:00 – 1:45 PM, DDS 132. Open to the whole department &mdash; pizza provided.">
+<meta property="og:title" content="Entrepreneurship with Generative AI Capstone &mdash; Poster Showcase">
+<meta property="og:description" content="9 student-built AI startups. Tuesday, December 8, 2026 &middot; 1:00 – 1:45 PM &middot; DDS 132. Everyone welcome, pizza provided.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Spectral:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --maroon:#111214;          /* headings + links (kept name to limit churn) */
+  --maroon-dk:#000;
+  --orange:#0E7C8C;          /* deep teal drawn from the logo */
+  --cyan:#AFF7FB;            /* the diamond */
+  --cyan-pale:#EDFBFD;
+  --ink:#111214;
+  --body:#53565E;
+  --muted:#8A8E96;
+  --line:#E7E7E7;
+  --soft:#FAFAFA;
+  --white:#fff;
+  --serif:'Spectral','Newsreader',Georgia,'Times New Roman',serif;
+  --max:1120px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;scroll-padding-top:76px;}
+body{
+  margin:0;background:var(--white);color:var(--body);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:var(--maroon);}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px;}
+
+/* ---------- nav ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line);
+}
+.nav-in{max-width:var(--max);margin:0 auto;padding:13px 28px;display:flex;align-items:center;gap:18px;}
+.brand{display:flex;align-items:center;gap:11px;color:var(--ink);text-decoration:none;white-space:nowrap;}
+.brand img{height:30px;width:auto;}
+.brand .sep{color:#D8D8D8;font-weight:300;font-size:19px;}
+.brand .tag{font-family:var(--serif);font-size:16px;font-weight:500;color:var(--ink);}
+.nav-links{margin-left:auto;display:flex;gap:20px;font-size:14px;font-weight:500;overflow-x:auto;}
+.nav-links a{color:var(--body);text-decoration:none;white-space:nowrap;padding:4px 0;border-bottom:2px solid transparent;}
+.nav-links a:hover{color:var(--ink);border-bottom-color:var(--cyan);}
+
+/* ---------- hero ---------- */
+.hero{padding:84px 0 40px;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;font-size:11.5px;font-weight:600;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--muted);
+  padding:0 0 4px;margin-bottom:22px;
+}
+h1{
+  font-family:var(--serif);font-size:clamp(2.3rem,5.4vw,4.1rem);line-height:1.08;
+  letter-spacing:-.018em;color:var(--ink);font-weight:500;margin:0 0 18px;max-width:19ch;
+}
+h1 em{font-style:italic;color:var(--ink);}
+.hero-sub{
+  font-family:var(--serif);font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:400;
+  font-style:italic;color:var(--body);letter-spacing:-.005em;margin:0 0 18px;
+}
+.lede{font-size:clamp(1.02rem,1.9vw,1.19rem);max-width:62ch;margin:0 0 34px;line-height:1.6;}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:56px;}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:100px;
+  font-weight:600;font-size:15px;text-decoration:none;transition:.15s;border:1.5px solid transparent;
+}
+.btn-p{background:var(--ink);color:#fff;}
+.btn-p:hover{background:#000;}
+.btn-s{border-color:var(--line);color:var(--ink);background:#fff;}
+.btn-s:hover{border-color:var(--ink);background:var(--cyan-pale);}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.stat{padding:26px 22px 24px;border-right:1px solid var(--line);}
+.stat:last-child{border-right:none;}
+.stat b{display:block;font-family:var(--serif);font-size:2.7rem;font-weight:500;color:var(--ink);letter-spacing:-.02em;line-height:1;margin-bottom:8px;}
+.stat .orange{color:var(--orange);}
+.stat span{text-transform:none;}
+.stat span{font-size:13px;color:var(--muted);font-weight:500;letter-spacing:.02em;}
+
+/* ---------- event band ---------- */
+.event{background:var(--cyan-pale);color:var(--body);margin:56px 0 0;border-top:1px solid #CFEEF2;border-bottom:1px solid #CFEEF2;}
+.event-in{max-width:var(--max);margin:0 auto;padding:46px 28px 50px;}
+.event h2{font-family:var(--serif);font-size:2rem;font-weight:500;letter-spacing:-.015em;margin:0 0 8px;color:var(--ink);}
+.event .sub{color:var(--body);margin:0 0 32px;font-size:16.5px;max-width:62ch;}
+.event-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;}
+.ev{border-top:1px solid #BEE6EB;padding-top:16px;}
+.ev .k{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:#4E8690;font-weight:600;margin-bottom:7px;}
+.ev .v{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--ink);line-height:1.4;}
+.ev .v small{display:block;font-family:'Inter',sans-serif;font-weight:400;font-size:13.5px;color:var(--body);margin-top:4px;}
+
+/* ---------- sections ---------- */
+section{padding:78px 0;}
+.sec-head{max-width:62ch;margin-bottom:44px;}
+.kicker{font-size:11.5px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;}
+h2{font-family:var(--serif);font-size:clamp(1.75rem,3.3vw,2.5rem);line-height:1.15;letter-spacing:-.015em;color:var(--ink);font-weight:500;margin:0 0 14px;}
+.sec-head p{margin:0;font-size:17px;}
+
+/* ---------- index grid ---------- */
+.idx{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;}
+.idx-card{
+  display:flex;flex-direction:column;gap:11px;padding:22px 20px 20px;border:1px solid var(--line);
+  border-radius:8px;text-decoration:none;background:#fff;transition:.16s;
+}
+.idx-card:hover{border-color:#BEE6EB;background:var(--cyan-pale);}
+.idx-card img{height:26px;width:auto;max-width:150px;object-fit:contain;object-position:left center;}
+.idx-name{font-family:var(--serif);font-weight:500;color:var(--ink);font-size:17px;}
+.idx-blurb{font-size:13.5px;color:var(--muted);line-height:1.5;}
+
+/* ---------- projects ---------- */
+.projects{background:var(--soft);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.project{
+  display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center;
+  padding:60px 0;border-bottom:1px solid var(--line);
+}
+.project:last-child{border-bottom:none;}
+.project.even .shot{order:2;}
+.project.even .body{order:1;}
+.shot img{
+  border-radius:6px;border:1px solid var(--line);
+  box-shadow:0 10px 28px rgba(17,18,20,.07);width:100%;height:auto;
+}
+.num{font-size:11px;font-weight:600;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin-bottom:16px;}
+.logo{margin-bottom:14px;}
+.logo img{height:30px;width:auto;max-width:210px;object-fit:contain;object-position:left center;}
+.project h3{font-family:var(--serif);font-size:1.95rem;font-weight:500;letter-spacing:-.012em;color:var(--ink);margin:0 0 6px;line-height:1.15;}
+.slogan{font-family:var(--serif);font-style:italic;font-size:1.1rem;font-weight:400;color:var(--orange);margin:0 0 16px;}
+.desc{font-size:15.5px;line-height:1.68;margin:0 0 20px;}
+.team{list-style:none;display:flex;flex-wrap:wrap;gap:7px;padding:0;margin:0 0 20px;}
+.team li{
+  font-size:12.5px;font-weight:500;color:var(--ink);background:#F1F1F1;
+  border:none;border-radius:4px;padding:5px 11px;
+}
+.team li.ext{color:var(--muted);background:transparent;border-style:dashed;}
+.team-note{font-size:12.5px;color:var(--muted);margin:-12px 0 18px;}
+.links{display:flex;flex-wrap:wrap;gap:22px;align-items:center;}
+.visit{
+  display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14.5px;
+  color:var(--ink);text-decoration:none;border-bottom:1px solid #BBB;padding-bottom:2px;
+}
+.visit:hover{border-bottom-color:var(--orange);color:var(--orange);}
+.visit.alt{color:var(--body);border-bottom-color:#DDD;}
+.visit.alt:hover{color:var(--orange);border-bottom-color:var(--orange);}
+.note{font-size:13px;color:var(--muted);margin:14px 0 0;}
+
+/* ---------- poster grid ---------- */
+.pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;}
+.pcard{
+  display:block;text-decoration:none;border:1px solid var(--line);border-radius:8px;
+  overflow:hidden;background:#fff;transition:.16s;
+}
+.pcard:hover{border-color:#BEE6EB;box-shadow:0 10px 26px rgba(17,18,20,.07);}
+.pthumb{background:var(--soft);border-bottom:1px solid var(--line);}
+.pthumb img{width:100%;height:auto;display:block;}
+.pmeta{padding:16px 20px 18px;display:flex;flex-direction:column;gap:4px;}
+.pname{font-family:var(--serif);font-size:18.5px;font-weight:500;color:var(--ink);}
+.pteam{font-size:13px;color:var(--muted);line-height:1.45;}
+.popen{font-size:13.5px;font-weight:500;color:var(--orange);margin-top:6px;}
+
+/* ---------- last year's alumnus ---------- */
+.alum{background:var(--ink);color:#B8BECC;padding:78px 0;}
+.alum-grid{display:grid;grid-template-columns:1fr 1.08fr;gap:56px;align-items:center;}
+.alum .kicker{color:#7FD4DE;}
+.alum h2{color:#fff;margin-bottom:20px;max-width:16ch;}
+.alum p{font-size:16.5px;line-height:1.65;margin:0 0 16px;}
+.alum strong{color:#fff;font-weight:600;}
+.alum-link{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;font-weight:500;font-size:15px;
+  color:#fff;text-decoration:none;border-bottom:1px solid rgba(175,247,251,.6);padding-bottom:3px;
+}
+.alum-link:hover{border-bottom-color:var(--cyan);}
+.alum-foot{
+  font-size:14.5px;color:#8C94A6;margin:30px 0 0;padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.12);
+}
+.alum-foot em{color:#B8BECC;font-style:italic;}
+.alum-shot img{border-radius:12px;box-shadow:0 20px 50px rgba(0,0,0,.5);width:100%;height:auto;}
+.alum-shot .cap{font-size:13px;color:#79808F;margin:14px 0 0;text-align:center;}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:56px;align-items:start;}
+.about p{font-size:16.5px;margin:0 0 18px;}
+.about p:last-child{margin-bottom:0;}
+.aside{background:var(--cyan-pale);border:1px solid #DCF2F5;border-radius:8px;padding:28px 26px;}
+.aside h4{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--muted);margin:0 0 16px;font-weight:600;}
+.aside dl{margin:0;}
+.aside dt{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:3px;}
+.aside dd{margin:0 0 16px;font-size:15.5px;color:var(--ink);font-weight:500;}
+.aside dd:last-child{margin-bottom:0;}
+.aside a{color:var(--ink);text-decoration:none;border-bottom:1px solid #CCC;}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:#A8AEBC;padding:52px 0 44px;font-size:14.5px;}
+.foot{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start;}
+footer strong{color:#fff;display:block;font-family:var(--serif);font-size:18px;margin-bottom:6px;font-weight:500;}
+footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.3);}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;align-items:center;}
+.foot-logo{border:none;}
+.foot-logo img{height:34px;width:auto;opacity:.9;}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .project{grid-template-columns:1fr;gap:28px;padding:48px 0;}
+  .project.even .shot{order:1;}
+  .project.even .body{order:2;}
+  .about-grid{grid-template-columns:1fr;gap:34px;}
+  .pgrid{grid-template-columns:1fr;gap:20px;}
+  .alum-grid{grid-template-columns:1fr;gap:34px;}
+  .alum h2{max-width:none;}
+  .event-grid{grid-template-columns:repeat(2,1fr);gap:24px;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  .stat:nth-child(2){border-right:none;}
+  .stat:nth-child(1),.stat:nth-child(2){border-bottom:1px solid var(--line);}
+}
+@media (max-width:640px){
+  body{font-size:16px;}
+  .wrap,.nav-in,.event-in{padding-left:20px;padding-right:20px;}
+  .hero{padding:52px 0 30px;}
+  section{padding:56px 0;}
+  .nav-links{display:none;}
+  .event-grid{grid-template-columns:1fr;gap:20px;}
+}
+@media print{
+  .nav,.btns{display:none;}
+  body{font-size:11pt;}
+  .project{page-break-inside:avoid;}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-in">
+    <a class="brand" href="https://gemlab-vt.github.io">
+      <img src="assets/logos/gemlab.png" alt="GEM Lab">
+      <span class="sep">/</span> <span class="tag">Capstone 2026</span>
+    </a>
+    <div class="nav-links">
+      <a href="#showcase">Showcase</a>
+      <a href="#projects">Projects</a>
+      <a href="#lastyear">Earlier projects</a>
+      <a href="#posters">Posters</a>
+      <a href="#about">About the course</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+  <header class="hero">
+    <div class="eyebrow">Fall 2026 &nbsp;&middot;&nbsp; Virginia Tech Computer Science</div>
+    <h1>Entrepreneurship <em>with Generative AI</em> Capstone</h1>
+    <p class="hero-sub">9 startups, built from scratch, in one semester.</p>
+    <p class="lede">
+      Students spent the semester doing what founders do: finding a problem, talking to real
+      users, and shipping a working product. On Tuesday, December 8, 2026 they present it all &mdash;
+      posters, live demos, and the people who built them. Everyone is welcome.
+    </p>
+    <div class="btns">
+      <a class="btn btn-p" href="#showcase">Come to the showcase</a>
+      <a class="btn btn-s" href="#projects">See the projects</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>9</b><span>Startups built</span></div>
+      <div class="stat"><b>25</b><span>Student founders</span></div>
+      <div class="stat"><b>16</b><span>Weeks, start to demo</span></div>
+      <div class="stat"><b class="orange">&infin;</b><span>Pizza, provided</span></div>
+    </div>
+  </header>
+</div>
+
+<section class="event" id="showcase" style="padding:0;">
+  <div class="event-in">
+    <h2>Capstone Poster Showcase</h2>
+    <p class="sub">
+      Posters, live product demos, and the student teams behind them. Drop in for ten
+      minutes or stay the whole session &mdash; and bring your questions, the teams want them.
+    </p>
+    <div class="event-grid">
+      <div class="ev"><div class="k">Date</div><div class="v">Tuesday, December 8, 2026</div></div>
+      <div class="ev"><div class="k">Time</div><div class="v">1:00 – 1:45 PM</div></div>
+      <div class="ev"><div class="k">Location</div><div class="v">DDS 132<small>Data and Decision Sciences Building</small></div></div>
+      <div class="ev"><div class="k">Who&rsquo;s invited</div><div class="v">Everyone<small>Faculty, grads, undergrads &mdash; pizza provided</small></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section>
+    <div class="sec-head">
+      <p class="kicker">What you&rsquo;ll see</p>
+      <h2>This year&rsquo;s projects</h2>
+      <p>Every team picked its own problem and built an original product on top of generative AI.
+         No two look alike.</p>
+    </div>
+    <div class="idx">
+      <a class="idx-card" href="#outfitted">
+              <img src="assets/logos/outfitted.png" alt="Outfitted">
+              <span class="idx-name">Outfitted</span>
+              <span class="idx-blurb">A social fashion app for sharing outfits, voting on friends' fits, and trying any look on yourself with AI.</span>
+            </a>
+<a class="idx-card" href="#combined">
+              <img src="assets/logos/combined.png" alt="Combined">
+              <span class="idx-name">Combined</span>
+              <span class="idx-blurb">One app for running and coordinating AI coding agents, so parallel agents never overwrite each other's work.</span>
+            </a>
+<a class="idx-card" href="#scriptdeck">
+              <img src="assets/logos/scriptdeck.png" alt="ScriptDeck">
+              <span class="idx-name">ScriptDeck</span>
+              <span class="idx-blurb">A platform that breaks screenplays into searchable scenes and links them to the moments they became on screen.</span>
+            </a>
+<a class="idx-card" href="#aller">
+              <img src="assets/logos/aller.png" alt="Aller">
+              <span class="idx-name">Aller</span>
+              <span class="idx-blurb">Matches nearby restaurant menus against every guest&rsquo;s dietary needs, so no one at a large event is left without something safe to eat.</span>
+            </a>
+<a class="idx-card" href="#flipdar">
+              <img src="assets/logos/flipdar.png" alt="FlipDar">
+              <span class="idx-name">FlipDar</span>
+              <span class="idx-blurb">A deal radar for flippers that watches Facebook Marketplace on a schedule and alerts you when a real match shows up nearby.</span>
+            </a>
+<a class="idx-card" href="#quorum">
+              <img src="assets/logos/quorum.png" alt="Quorum">
+              <span class="idx-name">Quorum</span>
+              <span class="idx-blurb">Four AI specialists debate a live prediction market, then issue one weighted call you can sanity-check before you bet.</span>
+            </a>
+<a class="idx-card" href="#savitr">
+              <img src="assets/logos/savitr.png" alt="Savitr">
+              <span class="idx-name">Savitr</span>
+              <span class="idx-blurb">An all-in-one business operations platform, automated with AI &mdash; every order, invoice and count in one system.</span>
+            </a>
+<a class="idx-card" href="#semesterfi">
+              <img src="assets/logos/semesterfi.png" alt="Semester-Fi">
+              <span class="idx-name">Semester-Fi</span>
+              <span class="idx-blurb">An all-in-one financial tracker that plans your semester, answers money questions any time, and helps you start investing.</span>
+            </a>
+<a class="idx-card" href="#vesper">
+              <img src="assets/logos/vesper.png" alt="Vesper">
+              <span class="idx-name">Vesper</span>
+              <span class="idx-blurb">Turns raw drone flight logs into clear, reviewable engineering reports &mdash; evidence, review and sign-off in one workflow.</span>
+            </a>
+    </div>
+  </section>
+</div>
+
+<div class="projects" id="projects">
+  <div class="wrap">
+    
+      <article class="project odd" id="outfitted">
+        <div class="shot">
+          <img src="assets/shots/outfitted.jpg" alt="Screenshot of Outfitted" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 01</div>
+          <div class="logo"><img src="assets/logos/outfitted.png" alt="Outfitted logo" loading="lazy"></div>
+          <h3>Outfitted</h3>
+          <p class="slogan">Good fits. Better friends.</p>
+          <p class="desc">Outfitted is a social fashion app for sharing and trying on outfits with your friends. You post your fits with every piece tagged and linked to where to buy it, and friends can like, comment, save and vote on them. With AI virtual try-on, you can see any look on yourself before you buy. You can also save your favorite fits and pieces, chat with friends, and ask a friend to put together an outfit for you. It's a fun, social way to get outfit ideas and shop with friends.</p>
+          <ul class="team"><li>Umair Atta</li><li>Sofoniyas Alemayehu</li><li>Arihita Dirghangi</li><li>Gautam Soni</li><li>Divya Suri</li></ul>
+          <div class="links"><a class="visit" href="https://outfitted-frontend.pages.dev" target="_blank" rel="noopener">outfitted-frontend.pages.dev <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/outfitted-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          
+        </div>
+      </article>
+
+      <article class="project even" id="combined">
+        <div class="shot">
+          <img src="assets/shots/combined.jpg" alt="Screenshot of Combined" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 02</div>
+          <div class="logo"><img src="assets/logos/combined.png" alt="Combined logo" loading="lazy"></div>
+          <h3>Combined</h3>
+          <p class="slogan">Agentic development, built for teams.</p>
+          <p class="desc">Combined is one app for running and coordinating AI coding agents. Developers now run several agents at once &mdash; Claude Code, Codex, OpenCode, pi &mdash; but those agents can't see each other's work, so they overwrite files and collide at merge time. Combined runs every agent side by side, on your own computer or on a server over SSH, and shows which ones need your attention. Each task gets its own git worktree and branch, so parallel agents can't overwrite each other. As you work, Combined trial-merges branches and warns you about conflicts before anyone commits &mdash; both between your own agents and, through shared Spaces, with your teammates' work. Built-in Bots answer questions about what changed and who is working on what, and wait for your approval before taking any action that can't be undone.</p>
+          <ul class="team"><li>Jessica May</li><li>Michael Lai</li><li>Chythra Malapati</li></ul>
+          <div class="links"><a class="visit" href="https://oncombined.dev/" target="_blank" rel="noopener">oncombined.dev <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/combined-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          <p class="note">Not yet publicly available &mdash; sign up on the landing page to be notified at launch.</p>
+        </div>
+      </article>
+
+      <article class="project odd" id="scriptdeck">
+        <div class="shot">
+          <img src="assets/shots/scriptdeck.jpg" alt="Screenshot of ScriptDeck" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 03</div>
+          <div class="logo"><img src="assets/logos/scriptdeck.png" alt="ScriptDeck logo" loading="lazy"></div>
+          <h3>ScriptDeck</h3>
+          <p class="slogan">Read between the lines.</p>
+          <p class="desc">ScriptDeck is a web-based platform designed to make discovering and exploring movie screenplay scenes easier and more accessible. By organizing screenplays into individual scenes and providing tools to browse, search, and explore their content, ScriptDeck helps filmmakers, screenwriters, and film students find relevant examples without manually searching through entire scripts. The platform aims to bridge the gap between written storytelling and visual filmmaking, incorporating automated screenplay processing, AI-assisted semantic search, and connections between screenplay scenes and their corresponding moments in film.</p>
+          <ul class="team"><li>Grant Largey</li><li>Parsa Mirlohi</li><li>Connor McGowan</li></ul>
+          <div class="links"><a class="visit" href="https://scriptdeckdemo.com/" target="_blank" rel="noopener">scriptdeckdemo.com <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/scriptdeck-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          
+        </div>
+      </article>
+
+      <article class="project even" id="aller">
+        <div class="shot">
+          <img src="assets/shots/aller.jpg" alt="Screenshot of Aller" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 04</div>
+          <div class="logo"><img src="assets/logos/aller.png" alt="Aller logo" loading="lazy"></div>
+          <h3>Aller</h3>
+          <p class="slogan">A smarter way to cater.</p>
+          <p class="desc">Aller is built on the idea that all are welcome at the table &mdash; especially at large events, where catering to everyone&rsquo;s needs becomes difficult. The platform checks the menus of restaurants within a given radius of an event and predicts what ingredients are in each menu item. It then cross-references those ingredients against the dietary restrictions of every guest, collected through an invitation linked to a chatbot, to confirm that each guest has at least one menu item they can safely eat. Aller tells the host which restaurants accommodate the greatest number of people, and warns them when no restaurant can accommodate a particular guest. Unlike tools that stop at the big nine food allergies, Aller actively handles religious dietary restrictions that are harder to account for, such as not combining meat and dairy in the same dish.</p>
+          <ul class="team"><li>Lihi Ancikovsky</li><li>Elizabeth Lamb</li></ul>
+          <div class="links"><a class="visit alt" href="posters/aller-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          
+        </div>
+      </article>
+
+      <article class="project odd" id="flipdar">
+        <div class="shot">
+          <img src="assets/shots/flipdar.jpg" alt="Screenshot of FlipDar" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 05</div>
+          <div class="logo"><img src="assets/logos/flipdar.png" alt="FlipDar logo" loading="lazy"></div>
+          <h3>FlipDar</h3>
+          <p class="slogan">Cleaner local deals, before other buyers.</p>
+          <p class="desc">FlipDar is a deal radar for resellers and flippers. You save the items you want along with a search radius and a price range, and FlipDar keeps checking Facebook Marketplace on a schedule, filters out spam and duplicate postings, and alerts you as soon as a genuine match appears nearby &mdash; so you see local listings before other buyers do. The platform includes a live search feed, a seller workspace, and search analytics built on top of the watchlists you create.</p>
+          <ul class="team"><li>Nikita Sukharevich</li></ul>
+          <div class="links"><a class="visit" href="https://www.flipdar.com/" target="_blank" rel="noopener">flipdar.com <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/flipdar-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          
+        </div>
+      </article>
+
+      <article class="project even" id="quorum">
+        <div class="shot">
+          <img src="assets/shots/quorum.jpg" alt="Screenshot of Quorum" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 06</div>
+          <div class="logo"><img src="assets/logos/quorum.png" alt="Quorum logo" loading="lazy"></div>
+          <h3>Quorum</h3>
+          <p class="slogan">Prediction markets, debated.</p>
+          <p class="desc">Quorum turns live prediction markets on Polymarket and Kalshi into a short, readable debate between four AI specialists: a quant who reads prices and order flow, a news analyst who weighs this week's headlines, a domain expert who starts from historical base rates, and a risk analyst who checks the committee's own track record. Each works from different live data, challenges the others, and revises. Their calls are combined with standard forecasting math and anchored to the market's price, so the committee only strays from the crowd as far as its record has earned. When it disagrees with the market, Quorum shows how strongly, what a trade would pay, and the risks &mdash; then scores every call against what actually happens, so its accuracy is always public. Pro users can bring the newsletters and analysts they trust into the debate as a fifth voice.</p>
+          <ul class="team"><li>Arnav Mhatre</li><li>Zorawar Gulati</li><li>Krish Bansal</li></ul>
+          <div class="links"><a class="visit" href="https://quorum-predict.vercel.app/" target="_blank" rel="noopener">quorum-predict.vercel.app <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/quorum-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          
+        </div>
+      </article>
+
+      <article class="project odd" id="savitr">
+        <div class="shot">
+          <img src="assets/shots/savitr.jpg" alt="Screenshot of Savitr" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 07</div>
+          <div class="logo"><img src="assets/logos/savitr.png" alt="Savitr logo" loading="lazy"></div>
+          <h3>Savitr</h3>
+          <p class="slogan">Illuminate everything.</p>
+          <p class="desc">Savitr is an all-in-one business operations platform that's automated with AI. One system runs the whole business, starting with inventory: every order, invoice and stock count lives in one place, across locations, with an AI assistant that already knows all of it &mdash; so asking what to reorder this week returns an answer grounded in the company's own live data rather than a guess.</p>
+          <ul class="team"><li>Hursh Soni</li><li class="ext">Kush Patel</li><li class="ext">Kevin Granados</li></ul><p class="team-note">Team members outside Virginia Tech are shown in grey.</p>
+          <div class="links"><a class="visit" href="https://savitr.ai" target="_blank" rel="noopener">savitr.ai <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/savitr-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          <p class="note">Landing page live; full product demo not yet public.</p>
+        </div>
+      </article>
+
+      <article class="project even" id="semesterfi">
+        <div class="shot">
+          <img src="assets/shots/semesterfi.jpg" alt="Screenshot of Semester-Fi" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 08</div>
+          <div class="logo"><img src="assets/logos/semesterfi.png" alt="Semester-Fi logo" loading="lazy"></div>
+          <h3>Semester-Fi</h3>
+          <p class="slogan">Making money simple.</p>
+          <p class="desc">Semester-Fi is an all-inclusive financial tracker that helps students plan not only the semester in front of them but the years after it. It maps your money from today through finals &mdash; around tuition, aid, paychecks and rent &mdash; so you know what is actually safe to spend each week, and it answers the hypotheticals that matter in the moment, like whether a weekend trip in November still leaves you on track. Beyond the semester, it extends into planning for the future through investments, with financial questions answered immediately, 24/7/365.</p>
+          <ul class="team"><li>Batyr Turatbekov</li><li>Hanru Li</li><li>Ven Penmetsa</li><li>Miheer Dharwadkar</li></ul>
+          <div class="links"><a class="visit" href="https://ai-finance-copilot-xi.vercel.app/" target="_blank" rel="noopener">ai-finance-copilot-xi.vercel.app <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/semesterfi-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          <p class="note">Live demo.</p>
+        </div>
+      </article>
+
+      <article class="project odd" id="vesper">
+        <div class="shot">
+          <img src="assets/shots/vesper.jpg" alt="Screenshot of Vesper" loading="lazy" width="1400">
+        </div>
+        <div class="body">
+          <div class="num">Project 09</div>
+          <div class="logo"><img src="assets/logos/vesper.png" alt="Vesper logo" loading="lazy"></div>
+          <h3>Vesper</h3>
+          <p class="slogan">Engineering independence.</p>
+          <p class="desc">Vesper helps drone engineers and pilots turn flight logs into clear, reviewable reports. The browser-based prototype imports CSV, PX4, and ArduPilot logs, checks measurements against test requirements, and connects flagged moments to interactive charts and flight replay. Users can compare flights, track battery performance over time, record reviewer decisions, and export reports. By bringing measurements, test context, and review into one workflow, Vesper helps teams understand what happened during a flight and identify what to investigate next.</p>
+          <ul class="team"><li>Daniel Carrillo</li><li>Saveer Pande</li><li>Evan Sanchez-Alvarez</li></ul>
+          <div class="links"><a class="visit" href="https://vesper-flight-reports.vercel.app/" target="_blank" rel="noopener">vesper-flight-reports.vercel.app <span aria-hidden="true">&#8599;</span></a><a class="visit alt" href="posters/vesper-poster.pdf" target="_blank" rel="noopener">Poster (PDF) <span aria-hidden="true">&#8599;</span></a></div>
+          <p class="note">Live demo of the prototype — flight data stays in your browser.</p>
+        </div>
+      </article>
+  </div>
+</div>
+
+<section class="alum" id="lastyear">
+  <div class="wrap">
+    <div class="alum-grid">
+      <div class="alum-text">
+        <p class="kicker">Earlier capstone projects</p>
+        <h2>One of these became a company.</h2>
+        <p>
+          <strong>Pax Historia</strong> &mdash; An alternate history sandbox game &mdash; was developed as a part of
+          this capstone.
+        </p>
+        <p>
+          It was <strong>accepted to Y&nbsp;Combinator while the capstone was still running</strong>,
+          and within a year had raised <strong>over $10&nbsp;million</strong>. Founded by
+          Eli Bullock-Papa and Ryan Zhang.
+        </p>
+        <a class="alum-link" href="https://www.crunchbase.com/organization/pax-historia" target="_blank" rel="noopener">
+          See the funding history on Crunchbase <span aria-hidden="true">&#8599;</span>
+        </a>
+        <p class="alum-foot">
+          It isn&rsquo;t the only one. <em>MITHRIL</em>, a generative AI platform for tabletop
+          roleplaying games built in an earlier offering, was published at a NeurIPS workshop in
+          2025. A capstone project can become a company, a paper, or both.
+        </p>
+      </div>
+      <div class="alum-shot">
+        <img src="assets/shots/paxhistoria.jpg" alt="The Pax Historia home page" loading="lazy">
+        <p class="cap">Pax Historia &mdash; An alternate history sandbox game</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="posters">
+    <div class="sec-head">
+      <p class="kicker">Poster session</p>
+      <h2>The posters</h2>
+      <p>Every team presents a research poster on Tue · Dec 8. All 9 are
+         here in full resolution &mdash; click any one to open the PDF.</p>
+    </div>
+    <div class="pgrid">
+      <a class="pcard" href="posters/outfitted-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/outfitted.jpg"
+                   alt="Research poster for Outfitted" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Outfitted</span>
+                <span class="pteam">Umair Atta, Sofoniyas Alemayehu, Arihita Dirghangi, Gautam Soni, Divya Suri</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/combined-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/combined.jpg"
+                   alt="Research poster for Combined" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Combined</span>
+                <span class="pteam">Jessica May, Michael Lai, Chythra Malapati</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/scriptdeck-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/scriptdeck.jpg"
+                   alt="Research poster for ScriptDeck" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">ScriptDeck</span>
+                <span class="pteam">Grant Largey, Parsa Mirlohi, Connor McGowan</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/aller-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/aller.jpg"
+                   alt="Research poster for Aller" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Aller</span>
+                <span class="pteam">Lihi Ancikovsky, Elizabeth Lamb</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/flipdar-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/flipdar.jpg"
+                   alt="Research poster for FlipDar" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">FlipDar</span>
+                <span class="pteam">Nikita Sukharevich</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/quorum-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/quorum.jpg"
+                   alt="Research poster for Quorum" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Quorum</span>
+                <span class="pteam">Arnav Mhatre, Zorawar Gulati, Krish Bansal</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/savitr-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/savitr.jpg"
+                   alt="Research poster for Savitr" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Savitr</span>
+                <span class="pteam">Hursh Soni</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/semesterfi-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/semesterfi.jpg"
+                   alt="Research poster for Semester-Fi" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Semester-Fi</span>
+                <span class="pteam">Batyr Turatbekov, Hanru Li, Ven Penmetsa, Miheer Dharwadkar</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+<a class="pcard" href="posters/vesper-poster.pdf" target="_blank" rel="noopener">
+              <div class="pthumb"><img src="assets/posters/vesper.jpg"
+                   alt="Research poster for Vesper" loading="lazy"></div>
+              <div class="pmeta">
+                <span class="pname">Vesper</span>
+                <span class="pteam">Daniel Carrillo, Saveer Pande, Evan Sanchez-Alvarez</span>
+                <span class="popen">Open PDF <span aria-hidden="true">&#8599;</span></span>
+              </div>
+            </a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="about" id="about">
+    <div class="about-grid">
+      <div>
+        <p class="kicker">About</p>
+        <h2>The course</h2>
+        <p>
+          <strong>Entrepreneurship with Generative AI Capstone</strong> runs like a venture-backed startup rather than a seminar.
+          Teams form in the first weeks, pick their own idea, validate it with real users, and
+          advance through milestone gates modeled on startup financing &mdash; a proposal round, a
+          midterm demo, and a final Demo Day in front of outside guests.
+        </p>
+        <p>
+          Generative AI tools are used throughout, but every project is original work built during
+          the semester. Alongside the build, students research and teach each other the parts of
+          company-building that rarely appear in a CS curriculum: how funding rounds actually work,
+          how equity and vesting are structured, what unit economics look like for an AI product,
+          and how companies find their first hundred users.
+        </p>
+        <p>
+          The course is run by Pinar Yanardag through the Generative Modeling Lab at Virginia
+          Tech, and the bar is set by what has come out of it before &mdash; see
+          <a href="#lastyear">earlier capstone projects</a>.
+        </p>
+      </div>
+      <aside class="aside">
+        <h4>Course details</h4>
+        <dl>
+          <dt>Instructor</dt>
+          <dd>Pinar Yanardag<br><a href="mailto:pinary@vt.edu">pinary@vt.edu</a></dd>
+          <dt>Lab</dt>
+          <dd><a href="https://gemlab-vt.github.io" target="_blank" rel="noopener">Generative Modeling Lab (GEM Lab)</a></dd>
+          <dt>Department</dt>
+          <dd>Department of Computer Science, Virginia Tech</dd>
+          <dt>Term</dt>
+          <dd>Fall 2026</dd>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <strong>Capstone Poster Showcase &mdash; Tue · Dec 8</strong>
+        Entrepreneurship with Generative AI Capstone &middot; Fall 2026<br>
+        Department of Computer Science, Virginia Tech
+      </div>
+      <div class="foot-links">
+        <a class="foot-logo" href="https://gemlab-vt.github.io" target="_blank" rel="noopener">
+          <img src="assets/logos/gemlab-light.png" alt="GEM Lab"></a>
+        <a href="mailto:pinary@vt.edu">Contact</a>
+        <a href="#top">Back to top</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
