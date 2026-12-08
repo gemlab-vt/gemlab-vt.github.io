@@ -27,6 +27,13 @@
   .team-note a { color: var(--ink-2); border-bottom: 1px solid var(--rule); }
   .panel .when { font-size: 14px; color: var(--ink); font-weight: 500; margin-bottom: 10px; }
   .panel .when span { color: var(--muted); font-weight: 400; margin-left: 10px; }
+  .posters { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 32px 28px; }
+  .posters img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 3px; background: #fff; transition: border-color .15s; }
+  .posters a:hover img { border-color: var(--accent); }
+  .posters p { margin: 10px 0 0; display: flex; justify-content: space-between; gap: 12px; font-size: 14px; flex-wrap: wrap; }
+  .posters p a { font-weight: 500; color: var(--ink); }
+  .posters p a:hover { color: var(--accent); }
+  .posters p span { color: var(--muted); font-size: 13px; }
   @media (max-width: 720px) { .sched li { grid-template-columns: 1fr; gap: 4px; } }
 </style>
 </head>
@@ -35,7 +42,7 @@
 
   <nav>
     <a class="brand" href="/">GEM Lab<small>NeurIPS 2026</small></a>
-    <ul><li><a href="/">Home</a></li><li><a href="#papers">Papers</a></li><li><a href="#wip">New work</a></li><li><a href="#past">Past</a></li><li><a href="#team">Team</a></li><li><a href="#collab">Collaborate</a></li></ul>
+    <ul><li><a href="/">Home</a></li><li><a href="#papers">Papers</a></li><li><a href="#posters">Posters</a></li><li><a href="#wip">New work</a></li><li><a href="#past">Past</a></li><li><a href="#team">Team</a></li><li><a href="#collab">Collaborate</a></li></ul>
   </nav>
 
   <header class="hero">
@@ -59,7 +66,7 @@
         <p class="full"><a href="https://spawn-world.github.io/">From Zero to Hero: Training-Free Custom Concept Spawning in World Models</a></p>
         <p class="who">Kiymet Akdemir, Pinar Yanardag</p>
         <p class="when">Thu, Dec 10 · 4:30 PM<span>Poster C1 #A818</span></p>
-        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2606.02575">Paper</a><a href="https://spawn-world.github.io/">Project</a></span></div>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2606.02575">Paper</a><a href="https://spawn-world.github.io/">Project</a><a href="/neurips/posters/spawn.pdf">Poster</a></span></div>
       </article>
       <article class="panel">
         <a href="https://videomla.github.io/"><img src="/images/strip-videomla.jpg" alt="A tired model slumps under a stack of memory boxes while a researcher with a budget clipboard points to a happy model holding one small memory block."></a>
@@ -67,7 +74,7 @@
         <p class="full"><a href="https://videomla.github.io/">VideoMLA: Low-Rank Latent KV Cache for Minute-Scale Autoregressive Video Diffusion</a></p>
         <p class="who">Hidir Yesiltepe, Jiazhen Hu, Tuna Han Salih Meral, Adil Kaan Akan, Kaan Oktay, Hoda Eldardiry, Pinar Yanardag</p>
         <p class="when">Fri, Dec 11 · 10:00 AM<span>Poster C1 #A719</span></p>
-        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30351">Paper</a><a href="https://videomla.github.io/">Project</a></span></div>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30351">Paper</a><a href="https://videomla.github.io/">Project</a><a href="/neurips/posters/videomla.pdf">Poster</a></span></div>
       </article>
       <article class="panel">
         <a href="https://adastate.github.io/"><img src="/images/strip-adastate.jpg" alt="A determined model strains forward against a chain fixed to an anchor in the ground."></a>
@@ -75,7 +82,7 @@
         <p class="full"><a href="https://adastate.github.io/">AdaState: Self-Evolving Anchors for Streaming Video Generation</a></p>
         <p class="who">Yusuf Dalva, Pinar Yanardag</p>
         <p class="when">Thu, Dec 10 · 10:00 AM<span>Poster C1 #A822</span></p>
-        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30349">Paper</a><a href="https://adastate.github.io/">Project</a></span></div>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2605.30349">Paper</a><a href="https://adastate.github.io/">Project</a><a href="/neurips/posters/adastate.pdf">Poster</a></span></div>
       </article>
       <article class="panel">
         <a href="https://hiphy-video.github.io/"><img src="/images/strip-hiphy.jpg" alt="A cheerful model gets a bouncing ball right but fails at a cube floating in water and a sponge dripping water."></a>
@@ -83,7 +90,7 @@
         <p class="full"><a href="https://hiphy-video.github.io/">HiPhy: Hierarchical Alignment for Physically-Plausible Multi-Principle Video Generation</a></p>
         <p class="who">Tahira Kazimi, Shubhankar Borse, Munawar Hayat, Fatih Porikli, Pinar Yanardag</p>
         <p class="when">Fri, Dec 11 · 10:00 AM – 1:00 PM EST<span>Poster C1 #A724</span></p>
-        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2610.02197">Paper</a><a href="https://hiphy-video.github.io/">Project</a></span></div>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2610.02197">Paper</a><a href="https://hiphy-video.github.io/">Project</a><a href="/neurips/posters/hiphy.pdf">Poster</a></span></div>
       </article>
       <article class="panel">
         <a href="https://ravel-diffusion.github.io/"><img src="/images/strip-ravel.jpg" alt="An image model is stumped by a painting of a two-headed eagle, while a researcher holds up an open knowledge graph book and says they brought context."></a>
@@ -91,9 +98,20 @@
         <p class="full"><a href="https://ravel-diffusion.github.io/">RAVEL: Rare Concept Generation and Editing via Graph-driven Relational Guidance</a></p>
         <p class="who">Kavana Venkatesh, Yusuf Dalva, Ismini Lourentzou, Pinar Yanardag</p>
         <p class="when">Thu, Dec 10 · 10:00 AM<span>Poster C1 #A819</span></p>
-        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2412.09614">Paper</a><a href="https://ravel-diffusion.github.io/">Project</a></span></div>
+        <div class="meta"><span class="venue">NeurIPS 2026 · Atlanta</span><span class="links"><a href="https://arxiv.org/abs/2412.09614">Paper</a><a href="https://ravel-diffusion.github.io/">Project</a><a href="/neurips/posters/ravel.pdf">Poster</a></span></div>
       </article>
     </div>
+  </section>
+  <section id="posters">
+    <h2>Our posters.</h2>
+    <p class="sub">Full-resolution PDFs of all five NeurIPS 2026 posters. Click a poster to open it.</p>
+    <ul class="posters">
+      <li><a href="/neurips/posters/spawn.pdf"><img src="/neurips/posters/spawn.jpg" alt="SPAWN NeurIPS 2026 poster" loading="lazy"></a><p><a href="/neurips/posters/spawn.pdf">SPAWN</a><span>Thu, Dec 10 · 4:30 PM · C1 #A818</span></p></li>
+      <li><a href="/neurips/posters/adastate.pdf"><img src="/neurips/posters/adastate.jpg" alt="AdaState NeurIPS 2026 poster" loading="lazy"></a><p><a href="/neurips/posters/adastate.pdf">AdaState</a><span>Thu, Dec 10 · 10:00 AM · C1 #A822</span></p></li>
+      <li><a href="/neurips/posters/ravel.pdf"><img src="/neurips/posters/ravel.jpg" alt="RAVEL NeurIPS 2026 poster" loading="lazy"></a><p><a href="/neurips/posters/ravel.pdf">RAVEL</a><span>Thu, Dec 10 · 10:00 AM · C1 #A819</span></p></li>
+      <li><a href="/neurips/posters/videomla.pdf"><img src="/neurips/posters/videomla.jpg" alt="VideoMLA NeurIPS 2026 poster" loading="lazy"></a><p><a href="/neurips/posters/videomla.pdf">VideoMLA</a><span>Fri, Dec 11 · 10:00 AM · C1 #A719</span></p></li>
+      <li><a href="/neurips/posters/hiphy.pdf"><img src="/neurips/posters/hiphy.jpg" alt="HiPhy NeurIPS 2026 poster" loading="lazy"></a><p><a href="/neurips/posters/hiphy.pdf">HiPhy</a><span>Fri, Dec 11 · 10:00 AM · C1 #A724</span></p></li>
+    </ul>
   </section>
   <section id="wip">
     <h2>What we’re working on.</h2>
