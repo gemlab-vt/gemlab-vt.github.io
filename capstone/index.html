@@ -208,6 +208,26 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
 .foot-logo img{height:34px;width:auto;opacity:.9;}
 
 /* ---------- responsive ---------- */
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-flow:dense;gap:12px;}
+.gitem{display:block;overflow:hidden;border-radius:8px;border:1px solid var(--line);background:var(--soft);aspect-ratio:4/3;}
+.gitem img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .3s;}
+.gitem:hover img{transform:scale(1.03);}
+.gitem:first-child{grid-column:span 2;grid-row:span 2;}
+.gitem.wide{grid-column:span 2;aspect-ratio:auto;position:relative;min-height:100%;}
+.gitem.wide img{position:absolute;inset:0;object-position:center 60%;}
+@media (max-width:900px){.gallery{grid-template-columns:repeat(2,1fr);}.gitem.wide{grid-column:auto;aspect-ratio:4/3;}.gitem.wide img{position:static;}}
+.lb{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;}
+.lb::backdrop{background:rgba(10,10,12,.92);}
+.lb figure{margin:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:56px 64px 24px;box-sizing:border-box;}
+.lb img{max-width:100%;max-height:calc(100vh - 120px);object-fit:contain;border-radius:4px;}
+.lb figcaption{color:#ddd;font-size:14px;text-align:center;max-width:70ch;}
+.lb button{position:fixed;background:rgba(255,255,255,.1);color:#fff;border:0;border-radius:999px;cursor:pointer;font-size:30px;line-height:1;width:48px;height:48px;}
+.lb button:hover{background:rgba(255,255,255,.22);}
+.lb-x{top:14px;right:14px;}
+.lb-prev{left:12px;top:50%;transform:translateY(-50%);}
+.lb-next{right:12px;top:50%;transform:translateY(-50%);}
+@media (max-width:640px){.gallery{grid-template-columns:1fr;}.gitem:first-child{grid-column:auto;grid-row:auto;}.lb figure{padding:56px 8px 16px;}.lb-nav{top:auto!important;bottom:14px;transform:none!important;}}
 @media (max-width:900px){
   .project{grid-template-columns:1fr;gap:28px;padding:48px 0;}
   .project.even .shot{order:1;}
@@ -249,6 +269,7 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
       <a href="#projects">Projects</a>
       <a href="#lastyear">Earlier projects</a>
       <a href="#posters">Posters</a>
+      <a href="#gallery">Photos</a>
       <a href="#about">About the course</a>
     </div>
   </div>
@@ -626,6 +647,52 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     </div>
   </section>
 </div>
+
+<div class="wrap">
+  <section id="gallery">
+    <div class="sec-head">
+      <p class="kicker">Tue · Dec 8</p>
+      <h2>From the showcase</h2>
+      <p>Photos from the poster session &mdash; teams, demos, questions, and pizza.
+         Click any photo to see it larger.</p>
+    </div>
+    <div class="gallery">
+      <a class="gitem" href="assets/gallery/01.jpg" data-i="0"><img src="assets/gallery/01-sm.jpg" alt="A crowded room of students and visitors moving between posters, with pizza boxes on the table in front." loading="lazy" width="720" height="540"></a>
+      <a class="gitem wide" href="assets/gallery/02.jpg" data-i="1"><img src="assets/gallery/02-sm.jpg" alt="Visitors mingle and browse posters around the room during the showcase." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/03.jpg" data-i="2"><img src="assets/gallery/03-sm.jpg" alt="A student walks a visitor through the Savitr poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/04.jpg" data-i="3"><img src="assets/gallery/04-sm.jpg" alt="Students gather around the ScriptDeck poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/05.jpg" data-i="4"><img src="assets/gallery/05-sm.jpg" alt="Students and a visitor read a poster up close." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/06.jpg" data-i="5"><img src="assets/gallery/06-sm.jpg" alt="The Combined team presents their poster to visitors." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/09.jpg" data-i="6"><img src="assets/gallery/09-sm.jpg" alt="The Vesper team in conversation beside their poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/07.jpg" data-i="7"><img src="assets/gallery/07-sm.jpg" alt="The Combined team talks with a visitor in front of their poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/10.jpg" data-i="8"><img src="assets/gallery/10-sm.jpg" alt="A Vesper team member explains the project to a visitor." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/08.jpg" data-i="9"><img src="assets/gallery/08-sm.jpg" alt="The Combined team answers a visitor's questions." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/11.jpg" data-i="10"><img src="assets/gallery/11-sm.jpg" alt="The Vesper team looks over their demo next to the poster." loading="lazy" width="720" height="540"></a>
+    </div>
+  </section>
+</div>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next photo">&#8250;</button>
+</dialog>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.gitem')),lb=document.getElementById('lb'),
+      img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cur=0;
+  if(!lb.showModal)return; // very old browsers: links just open the image
+  function show(i){cur=(i+items.length)%items.length;var a=items[cur],t=a.querySelector('img');
+    img.src=a.href;img.alt=t.alt;cap.textContent=t.alt+'  ·  '+(cur+1)+' / '+items.length;}
+  items.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);lb.showModal();});});
+  lb.querySelector('.lb-x').onclick=function(){lb.close();};
+  lb.querySelector('.lb-prev').onclick=function(){show(cur-1);};
+  lb.querySelector('.lb-next').onclick=function(){show(cur+1);};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+})();
+</script>
 
 <div class="wrap">
   <section class="about" id="about">
