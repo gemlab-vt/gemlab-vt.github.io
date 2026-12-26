@@ -268,8 +268,8 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
       <a href="#showcase">Showcase</a>
       <a href="#projects">Projects</a>
       <a href="#lastyear">Earlier projects</a>
-      <a href="#posters">Posters</a>
       <a href="#gallery">Photos</a>
+      <a href="#posters">Posters</a>
       <a href="#about">About the course</a>
     </div>
   </div>
@@ -372,6 +372,84 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
     </div>
   </section>
 </div>
+
+<section class="alum" id="lastyear">
+  <div class="wrap">
+    <div class="alum-grid">
+      <div class="alum-text">
+        <p class="kicker">Earlier capstone projects</p>
+        <h2>One of these became a company.</h2>
+        <p>
+          <strong>Pax Historia</strong> &mdash; An alternate history sandbox game &mdash; was developed as a part of
+          this capstone.
+        </p>
+        <p>
+          It was <strong>accepted to Y&nbsp;Combinator while the capstone was still running</strong>,
+          and within a year had raised <strong>over $10&nbsp;million</strong>. Founded by
+          Eli Bullock-Papa and Ryan Zhang.
+        </p>
+        <a class="alum-link" href="https://www.crunchbase.com/organization/pax-historia" target="_blank" rel="noopener">
+          See the funding history on Crunchbase <span aria-hidden="true">&#8599;</span>
+        </a>
+        <p class="alum-foot">
+          It isn&rsquo;t the only one. <em>MITHRIL</em>, a generative AI platform for tabletop
+          roleplaying games built in an earlier offering, was published at a NeurIPS workshop in
+          2025. A capstone project can become a company, a paper, or both.
+        </p>
+      </div>
+      <div class="alum-shot">
+        <img src="assets/shots/paxhistoria.jpg" alt="The Pax Historia home page" loading="lazy">
+        <p class="cap">Pax Historia &mdash; An alternate history sandbox game</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section id="gallery">
+    <div class="sec-head">
+      <p class="kicker">Tue · Dec 8</p>
+      <h2>From the showcase</h2>
+      <p>Photos from the poster session &mdash; teams, demos, questions, and pizza.
+         Click any photo to see it larger.</p>
+    </div>
+    <div class="gallery">
+      <a class="gitem" href="assets/gallery/01.jpg" data-i="0"><img src="assets/gallery/01-sm.jpg" alt="A crowded room of students and visitors moving between posters, with pizza boxes on the table in front." loading="lazy" width="720" height="540"></a>
+      <a class="gitem wide" href="assets/gallery/02.jpg" data-i="1"><img src="assets/gallery/02-sm.jpg" alt="Visitors mingle and browse posters around the room during the showcase." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/03.jpg" data-i="2"><img src="assets/gallery/03-sm.jpg" alt="A student walks a visitor through the Savitr poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/04.jpg" data-i="3"><img src="assets/gallery/04-sm.jpg" alt="Students gather around the ScriptDeck poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/05.jpg" data-i="4"><img src="assets/gallery/05-sm.jpg" alt="Students and a visitor read a poster up close." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/06.jpg" data-i="5"><img src="assets/gallery/06-sm.jpg" alt="The Combined team presents their poster to visitors." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/09.jpg" data-i="6"><img src="assets/gallery/09-sm.jpg" alt="The Vesper team in conversation beside their poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/07.jpg" data-i="7"><img src="assets/gallery/07-sm.jpg" alt="The Combined team talks with a visitor in front of their poster." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/10.jpg" data-i="8"><img src="assets/gallery/10-sm.jpg" alt="A Vesper team member explains the project to a visitor." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/08.jpg" data-i="9"><img src="assets/gallery/08-sm.jpg" alt="The Combined team answers a visitor's questions." loading="lazy" width="720" height="540"></a>
+      <a class="gitem" href="assets/gallery/11.jpg" data-i="10"><img src="assets/gallery/11-sm.jpg" alt="The Vesper team looks over their demo next to the poster." loading="lazy" width="720" height="540"></a>
+    </div>
+  </section>
+</div>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <button class="lb-x" type="button" aria-label="Close">&times;</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
+  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
+  <button class="lb-nav lb-next" type="button" aria-label="Next photo">&#8250;</button>
+</dialog>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.gitem')),lb=document.getElementById('lb'),
+      img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cur=0;
+  if(!lb.showModal)return; // very old browsers: links just open the image
+  function show(i){cur=(i+items.length)%items.length;var a=items[cur],t=a.querySelector('img');
+    img.src=a.href;img.alt=t.alt;cap.textContent=t.alt+'  ·  '+(cur+1)+' / '+items.length;}
+  items.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);lb.showModal();});});
+  lb.querySelector('.lb-x').onclick=function(){lb.close();};
+  lb.querySelector('.lb-prev').onclick=function(){show(cur-1);};
+  lb.querySelector('.lb-next').onclick=function(){show(cur+1);};
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
+  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
+})();
+</script>
 
 <div class="projects" id="projects">
   <div class="wrap">
@@ -522,37 +600,6 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
   </div>
 </div>
 
-<section class="alum" id="lastyear">
-  <div class="wrap">
-    <div class="alum-grid">
-      <div class="alum-text">
-        <p class="kicker">Earlier capstone projects</p>
-        <h2>One of these became a company.</h2>
-        <p>
-          <strong>Pax Historia</strong> &mdash; An alternate history sandbox game &mdash; was developed as a part of
-          this capstone.
-        </p>
-        <p>
-          It was <strong>accepted to Y&nbsp;Combinator while the capstone was still running</strong>,
-          and within a year had raised <strong>over $10&nbsp;million</strong>. Founded by
-          Eli Bullock-Papa and Ryan Zhang.
-        </p>
-        <a class="alum-link" href="https://www.crunchbase.com/organization/pax-historia" target="_blank" rel="noopener">
-          See the funding history on Crunchbase <span aria-hidden="true">&#8599;</span>
-        </a>
-        <p class="alum-foot">
-          It isn&rsquo;t the only one. <em>MITHRIL</em>, a generative AI platform for tabletop
-          roleplaying games built in an earlier offering, was published at a NeurIPS workshop in
-          2025. A capstone project can become a company, a paper, or both.
-        </p>
-      </div>
-      <div class="alum-shot">
-        <img src="assets/shots/paxhistoria.jpg" alt="The Pax Historia home page" loading="lazy">
-        <p class="cap">Pax Historia &mdash; An alternate history sandbox game</p>
-      </div>
-    </div>
-  </div>
-</section>
 
 <div class="wrap">
   <section id="posters">
@@ -648,51 +695,6 @@ footer a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,25
   </section>
 </div>
 
-<div class="wrap">
-  <section id="gallery">
-    <div class="sec-head">
-      <p class="kicker">Tue · Dec 8</p>
-      <h2>From the showcase</h2>
-      <p>Photos from the poster session &mdash; teams, demos, questions, and pizza.
-         Click any photo to see it larger.</p>
-    </div>
-    <div class="gallery">
-      <a class="gitem" href="assets/gallery/01.jpg" data-i="0"><img src="assets/gallery/01-sm.jpg" alt="A crowded room of students and visitors moving between posters, with pizza boxes on the table in front." loading="lazy" width="720" height="540"></a>
-      <a class="gitem wide" href="assets/gallery/02.jpg" data-i="1"><img src="assets/gallery/02-sm.jpg" alt="Visitors mingle and browse posters around the room during the showcase." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/03.jpg" data-i="2"><img src="assets/gallery/03-sm.jpg" alt="A student walks a visitor through the Savitr poster." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/04.jpg" data-i="3"><img src="assets/gallery/04-sm.jpg" alt="Students gather around the ScriptDeck poster." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/05.jpg" data-i="4"><img src="assets/gallery/05-sm.jpg" alt="Students and a visitor read a poster up close." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/06.jpg" data-i="5"><img src="assets/gallery/06-sm.jpg" alt="The Combined team presents their poster to visitors." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/09.jpg" data-i="6"><img src="assets/gallery/09-sm.jpg" alt="The Vesper team in conversation beside their poster." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/07.jpg" data-i="7"><img src="assets/gallery/07-sm.jpg" alt="The Combined team talks with a visitor in front of their poster." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/10.jpg" data-i="8"><img src="assets/gallery/10-sm.jpg" alt="A Vesper team member explains the project to a visitor." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/08.jpg" data-i="9"><img src="assets/gallery/08-sm.jpg" alt="The Combined team answers a visitor's questions." loading="lazy" width="720" height="540"></a>
-      <a class="gitem" href="assets/gallery/11.jpg" data-i="10"><img src="assets/gallery/11-sm.jpg" alt="The Vesper team looks over their demo next to the poster." loading="lazy" width="720" height="540"></a>
-    </div>
-  </section>
-</div>
-
-<dialog class="lb" id="lb" aria-label="Photo viewer">
-  <button class="lb-x" type="button" aria-label="Close">&times;</button>
-  <button class="lb-nav lb-prev" type="button" aria-label="Previous photo">&#8249;</button>
-  <figure><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
-  <button class="lb-nav lb-next" type="button" aria-label="Next photo">&#8250;</button>
-</dialog>
-<script>
-(function(){
-  var items=[].slice.call(document.querySelectorAll('.gitem')),lb=document.getElementById('lb'),
-      img=document.getElementById('lb-img'),cap=document.getElementById('lb-cap'),cur=0;
-  if(!lb.showModal)return; // very old browsers: links just open the image
-  function show(i){cur=(i+items.length)%items.length;var a=items[cur],t=a.querySelector('img');
-    img.src=a.href;img.alt=t.alt;cap.textContent=t.alt+'  ·  '+(cur+1)+' / '+items.length;}
-  items.forEach(function(a,i){a.addEventListener('click',function(e){e.preventDefault();show(i);lb.showModal();});});
-  lb.querySelector('.lb-x').onclick=function(){lb.close();};
-  lb.querySelector('.lb-prev').onclick=function(){show(cur-1);};
-  lb.querySelector('.lb-next').onclick=function(){show(cur+1);};
-  lb.addEventListener('click',function(e){if(e.target===lb)lb.close();});
-  lb.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')show(cur-1);if(e.key==='ArrowRight')show(cur+1);});
-})();
-</script>
 
 <div class="wrap">
   <section class="about" id="about">
